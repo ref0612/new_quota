@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloqueo de Asientos — SurOriente</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-logo">SUR<span>ORIENTE</span></div>
+    <div class="topbar-right">
+      <span class="topbar-date" id="topbar-date"></span>
+      <button class="btn-cerrar">Cerrar caja</button>
+    </div>
+  </div>
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">Servicios durante el viaje</div>
+
+  <!-- DATE NAV -->
+  <div class="date-nav">
+    <button class="date-nav-btn">‹</button>
+    <span class="date-pill active">mar. 12 may. 26</span>
+    <span class="date-pill">mié. 13 may.</span>
+    <span class="date-pill">jue. 14 may.</span>
+    <span class="date-pill">vie. 15 may.</span>
+    <span class="date-pill">sáb. 16 may.</span>
+    <span class="date-pill">dom. 17 may.</span>
+    <button class="date-nav-btn" style="margin-left:auto;">›</button>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- SERVICE AREA -->
+    <div class="service-area">
+
+      <!-- TABLE HEADER -->
+      <div class="service-table-header">
+        <span>Servicio</span>
+        <span>Salida</span>
+        <span>Llegada</span>
+        <span>Duración</span>
+        <span>Categoría / Tarifa</span>
+        <span></span>
+      </div>
+
+      <!-- SERVICE ROW 1 (expanded) -->
+      <div class="service-row expanded">
+        <div>
+          <div class="route-name">LIM-CHIC 22:00</div>
+          <div class="route-date">Mar, 12 May</div>
+          <div style="margin-top:6px;">
+            <span class="badge-seats" id="seat-count">55 asientos</span>
+          </div>
+        </div>
+        <div>
+          <div class="route-name">22:00 PM</div>
+          <div class="route-date">Mar, 12 May</div>
+        </div>
+        <div>
+          <div class="route-name">23:50 PM</div>
+          <div class="route-date">Mar, 12 May</div>
+        </div>
+        <div class="route-name">1:50 hrs</div>
+        <div class="tarifa-col">
+          <span class="tarifa-val">SEMI CAMA · S/70</span>
+          <span class="tarifa-val">SALON CAMA · S/60</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <button class="btn-bloquear active" id="btn-bloquear-service">✕ Cerrar</button>
+          <button class="btn-bloquear" id="btn-open-planilla" style="border-color:#1565c0;color:#1565c0;">📋 Planilla</button>
+        </div>
+      </div>
+
+      <!-- BLOCK PANEL (inline, under service row) -->
+      <div class="block-panel visible" id="block-panel">
+        <div class="block-panel-header">
+          <h3>🔒 Detalles de bloqueo de asientos</h3>
+          <button class="btn-close-panel" id="btn-close-panel">✕</button>
+        </div>
+        <div class="block-body">
+
+          <!-- TABS -->
+          <div class="tabs">
+            <button class="tab" data-tab="agente">Agente</button>
+            <button class="tab" data-tab="sucursal">Sucursal</button>
+            <button class="tab" data-tab="pasaje-electronico">Pasaje Electrónico</button>
+            <button class="tab" data-tab="femenino">Femenino</button>
+            <button class="tab" data-tab="masculino">Masculino</button>
+            <button class="tab" data-tab="usuario">Usuario</button>
+            <button class="tab" data-tab="agente-api">Agente Api</button>
+            <button class="tab tab-new active" data-tab="por-boleto">
+              🎫 Por Boleto <span class="tab-new-badge">NUEVO</span>
+            </button>
+          </div>
+
+          <!-- TAB: AGENTE -->
+          <div class="tab-content" id="tab-agente">
+            <div class="form-row form-2">
+              <div class="field">
+                <label>Agente</label>
+                <select><option>Seleccionar agente...</option><option>Agente Lima 01</option><option>Agente Lima 02</option></select>
+              </div>
+              <div class="field">
+                <label>Sucursal</label>
+                <select><option>Seleccionar...</option><option>Lima Terminal</option><option>Chiclayo</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: SUCURSAL -->
+          <div class="tab-content" id="tab-sucursal">
+            <div class="form-row form-2">
+              <div class="field">
+                <label>Sucursal</label>
+                <select><option>Seleccionar sucursal...</option><option>Lima Terminal</option><option>Chiclayo Central</option></select>
+              </div>
+              <div class="field">
+                <label>Motivo</label>
+                <select><option>Seleccionar...</option><option>Reserva comercial</option><option>VIP</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: PASAJE ELECTRÓNICO -->
+          <div class="tab-content" id="tab-pasaje-electronico">
+            <div class="form-row form-3">
+              <div class="field">
+                <label>Código de pasaje</label>
+                <input type="text" placeholder="PE-XXXXXX" />
+              </div>
+              <div class="field">
+                <label>Plataforma</label>
+                <select><option>Web</option><option>App</option><option>Recojo</option></select>
+              </div>
+              <div class="field">
+                <label>Estado</label>
+                <input type="text" value="Pendiente confirmación" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: FEMENINO -->
+          <div class="tab-content" id="tab-femenino">
+            <p style="font-size:12px;color:var(--gray-500);padding:8px 0;">Bloqueo de asientos reservados para pasajeras femeninas. No requiere datos adicionales.</p>
+          </div>
+
+          <!-- TAB: MASCULINO -->
+          <div class="tab-content" id="tab-masculino">
+            <p style="font-size:12px;color:var(--gray-500);padding:8px 0;">Bloqueo de asientos reservados para pasajeros masculinos. No requiere datos adicionales.</p>
+          </div>
+
+          <!-- TAB: USUARIO -->
+          <div class="tab-content" id="tab-usuario">
+            <div class="form-row form-2">
+              <div class="field">
+                <label>Usuario del sistema</label>
+                <select><option>Seleccionar usuario...</option><option>operador_lima_01</option><option>supervisor_central</option></select>
+              </div>
+              <div class="field">
+                <label>Área</label>
+                <select><option>Operaciones</option><option>Ventas</option><option>Gerencia</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: AGENTE API -->
+          <div class="tab-content" id="tab-agente-api">
+            <div class="form-row form-2">
+              <div class="field">
+                <label>API Key / Integración</label>
+                <input type="text" placeholder="sk-..." style="font-family:var(--mono);font-size:12px;" />
+              </div>
+              <div class="field">
+                <label>Proveedor</label>
+                <select><option>Seleccionar...</option><option>RedBus</option><option>Busbud</option><option>Omio</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: POR BOLETO ★ NUEVO ★ -->
+          <div class="tab-content active" id="tab-por-boleto">
+
+            <div class="boleto-search-box">
+              <div class="boleto-hint">
+                ℹ️ Ingresa el N° de boleto o PNR para autocompletar los datos del pasajero
+              </div>
+              <div style="font-size:10px;color:#b45309;margin-bottom:10px;" id="demo-hint"></div>
+
+              <div class="search-row">
+                <div class="field" style="flex:1;max-width:260px;">
+                  <label>N° de boleto / PNR</label>
+                  <input type="text" id="boleto-input" placeholder="Ej: PNP322-12" autocomplete="off" />
+                </div>
+                <button class="btn-buscar" id="btn-buscar">🔍 Buscar</button>
+                <div class="status-chip" id="status-chip"></div>
+              </div>
+
+              <!-- Boleta electrónica tag -->
+              <div id="boleta-tag-wrap" style="display:none;margin-bottom:14px;">
+                <div class="field">
+                  <label>Boleta electrónica</label>
+                  <div class="boleto-tag">📄 <span id="boleta-tag">—</span></div>
+                </div>
+              </div>
+
+              <!-- Campos autocompletados -->
+              <div id="fetched-section" style="display:none;">
+                <div class="fetched-grid fetched-grid-3" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label>N° Pasaje / PNR</label>
+                    <input type="text" class="fetched-mono" id="f-pnr" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Nombre</label>
+                    <input type="text" class="fetched" id="f-nombre" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Apellido</label>
+                    <input type="text" class="fetched" id="f-apellido" readonly />
+                  </div>
+                </div>
+                <div class="fetched-grid fetched-grid-4" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label>Doc. Identidad</label>
+                    <input type="text" class="fetched-mono" id="f-doc" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Edad</label>
+                    <input type="text" class="fetched" id="f-edad" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Asiento original</label>
+                    <input type="text" class="fetched" id="f-asiento" readonly />
+                  </div>
+                  <div class="field">
+                    <label>Importe original</label>
+                    <input type="text" class="fetched-price" id="f-importe" readonly />
+                  </div>
+                </div>
+
+                <!-- Embarque / Desembarque editable -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #fde68a;">
+                  <div class="field">
+                    <label>📍 Embarque (modificable)</label>
+                    <select id="f-embarque">
+                      <option value="Lima Terminal">Lima Terminal</option>
+                      <option value="Plaza Norte">Plaza Norte</option>
+                      <option value="28 De Julio">28 De Julio</option>
+                      <option value="Marcopolo">Marcopolo</option>
+                      <option value="Ventanilla">Ventanilla</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>🏁 Desembarque (modificable)</label>
+                    <select id="f-desembarque">
+                      <option value="CHICLAYO">Chiclayo</option>
+                      <option value="CHEPÉN">Chepén</option>
+                      <option value="TRUJILLO">Trujillo</option>
+                      <option value="PIURA">Piura</option>
+                    </select>
+                  </div>
+                </div>
+
+              </div><!-- /fetched-section -->
+            </div><!-- /boleto-search-box -->
+          </div><!-- /tab-por-boleto -->
+
+          <!-- LIBERACIÓN — oculta cuando tab Por Boleto está activa -->
+          <div id="liberacion-wrap">
+            <div class="liberacion-row">
+              <span class="lib-label">Hora de liberación (hrs):</span>
+              <div class="time-inputs" id="time-row">
+                <input type="text" value="00" maxlength="2" />
+                <span class="time-sep">:</span>
+                <input type="text" value="00" maxlength="2" />
+                <span class="time-note">(Antes de la salida)</span>
+              </div>
+              <div class="temp-tabs">
+                <button class="temp-tab" data-temp="personalizada">Personalizada</button>
+                <button class="temp-tab" data-temp="permanente">Permanente</button>
+                <button class="temp-tab" data-temp="temporal">Temporal</button>
+                <button class="temp-tab active" data-temp="ninguno">Ninguno</button>
+              </div>
+            </div>
+            <div class="days-row" id="days-row" style="opacity:0.4;">
+              <label class="day-label"><input type="checkbox" checked /> Dom</label>
+              <label class="day-label"><input type="checkbox" checked /> Lun</label>
+              <label class="day-label"><input type="checkbox" checked /> Mar</label>
+              <label class="day-label"><input type="checkbox" checked /> Mié</label>
+              <label class="day-label"><input type="checkbox" checked /> Jue</label>
+              <label class="day-label"><input type="checkbox" checked /> Vie</label>
+              <label class="day-label"><input type="checkbox" checked /> Sáb</label>
+            </div>
+          </div>
+
+          <!-- OBSERVACIONES -->
+          <div class="field">
+            <label>Observaciones</label>
+            <textarea class="obs-area" id="obs-textarea" rows="2" placeholder="Agregar nota opcional..."></textarea>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="action-row">
+            <button class="btn-desbloquear" id="btn-do-unblock">Desbloqueo asiento(s)</button>
+            <button class="btn-action-block" id="btn-do-block">Bloqueo asiento(s)</button>
+          </div>
+
+        </div><!-- /block-body -->
+      </div><!-- /block-panel -->
+
+      <!-- SERVICE ROW 2 -->
+      <div class="service-row" style="opacity:0.7;">
+        <div>
+          <div class="route-name">LIM-CHIC 23:20</div>
+          <div class="route-date">Mar, 12 May</div>
+          <div style="margin-top:6px;"><span class="badge-seats">57 asientos</span></div>
+        </div>
+        <div><div class="route-name">23:20 PM</div><div class="route-date">Mar, 12 May</div></div>
+        <div><div class="route-name">01:10 AM</div><div class="route-date">Mié, 13 May</div></div>
+        <div class="route-name">1:50 hrs</div>
+        <div class="tarifa-col">
+          <span class="tarifa-val">SEMI CAMA · S/50</span>
+          <span class="tarifa-val">SALON CAMA · S/60</span>
+        </div>
+        <div><button class="btn-bloquear">Bloquear</button></div>
+      </div>
+
+    </div><!-- /service-area -->
+
+    <!-- SEAT PANEL -->
+    <div class="seat-panel">
+      <div class="seat-panel-title">Mapa de asientos</div>
+      <div class="seat-grid" id="seat-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="seat-legend">
+        <div class="leg"><div class="leg-dot" style="background:#f1f3f4;border-color:#dadce0;"></div> Libre</div>
+        <div class="leg"><div class="leg-dot" style="background:#fff9c4;border-color:#f59e0b;"></div> Selec.</div>
+        <div class="leg"><div class="leg-dot" style="background:#c8e6c9;border-color:#81c784;"></div> Bloq.</div>
+        <div class="leg"><div class="leg-dot" style="background:#ffcdd2;border-color:#ef9a9a;"></div> Vendido</div>
+      </div>
+    </div>
+
+  </div><!-- /layout -->
+
+  <!-- VOUCHER MODAL -->
+  <div class="modal-overlay" id="voucher-overlay" style="z-index:150;">
+    <div class="modal" style="max-width:340px;padding:0;overflow:hidden;border-radius:12px;">
+      <!-- voucher header -->
+      <div style="background:#c0392b;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="color:#fff;font-size:15px;font-weight:700;letter-spacing:1px;">SUR<span style="font-weight:400;">ORIENTE</span></div>
+          <div style="color:rgba(255,255,255,0.75);font-size:10px;">COMPROBANTE DE BLOQUEO</div>
+        </div>
+        <button onclick="document.getElementById('voucher-overlay').classList.remove('visible')"
+          style="background:rgba(255,255,255,0.15);border:none;color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px;">✕</button>
+      </div>
+      <!-- voucher body -->
+      <div style="padding:16px 18px;background:#fff;font-family:'DM Mono',monospace;font-size:11px;">
+        <div style="text-align:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #ddd;">
+          <div style="font-size:22px;font-weight:700;letter-spacing:2px;" id="v-asiento">—</div>
+          <div style="font-size:10px;color:#888;margin-top:2px;">ASIENTO BLOQUEADO</div>
+        </div>
+        <div style="display:grid;gap:6px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">SERVICIO</span>
+            <span style="font-weight:600;">LIM-CHIC 22:00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">FECHA</span>
+            <span style="font-weight:600;">Mar 12 May 2026</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px dashed #eee;padding-top:6px;margin-top:2px;">
+            <span style="color:#888;">PASAJERO</span>
+            <span style="font-weight:600;text-align:right;max-width:170px;" id="v-nombre">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">BOLETA ORIG.</span>
+            <span style="font-weight:600;" id="v-boleta">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">PNR</span>
+            <span style="font-weight:600;" id="v-pnr">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;border-top:1px dashed #eee;padding-top:6px;margin-top:2px;">
+            <span style="color:#888;">EMBARQUE</span>
+            <span style="font-weight:600;" id="v-embarque">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">DESEMBARQUE</span>
+            <span style="font-weight:600;" id="v-desembarque">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:#888;">IMPORTE</span>
+            <span style="font-weight:700;color:#1a6b3a;font-size:13px;" id="v-importe">—</span>
+          </div>
+        </div>
+        <!-- block code -->
+        <div style="margin-top:14px;background:#fff8e1;border:1px solid #fde68a;border-radius:8px;padding:8px 12px;text-align:center;">
+          <div style="font-size:9px;color:#92400e;margin-bottom:3px;">CÓDIGO DE BLOQUEO</div>
+          <div style="font-size:13px;font-weight:700;color:#e65100;letter-spacing:1px;" id="v-blockcode">—</div>
+        </div>
+        <!-- print btn -->
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <button onclick="window.print()"
+            style="flex:1;background:#c0392b;color:#fff;border:none;border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:var(--font);font-weight:600;">
+            🖨 Imprimir
+          </button>
+          <button onclick="document.getElementById('voucher-overlay').classList.remove('visible')"
+            style="flex:1;background:#f1f3f4;color:#444;border:none;border-radius:8px;padding:8px;font-size:12px;cursor:pointer;font-family:var(--font);">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 id="modal-title">Confirmar bloqueo</h3>
+      <p id="modal-desc">Se bloquearán los asientos seleccionados.</p>
+      <div class="modal-detail" id="modal-detail"></div>
+      <div class="modal-actions">
+        <button class="btn-cancel-modal" id="btn-cancel-modal">Cancelar</button>
+        <button class="btn-confirm-modal" id="btn-confirm-modal">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- PLANILLA MODAL -->
+  <div class="planilla-overlay" id="planilla-overlay">
+    <div class="planilla-modal">
+
+      <div class="planilla-topbar">
+        <h2>📋 Manifiesto de Pasajeros — LIM-CHIC 22:00 · Mar 12 May</h2>
+        <div class="planilla-topbar-actions">
+          <button class="btn-print" id="btn-print-planilla">🖨 Imprimir</button>
+          <button class="btn-close-planilla" id="btn-close-planilla">✕</button>
+        </div>
+      </div>
+
+      <div class="planilla-tabs no-print-planilla">
+        <button class="planilla-tab active" data-sheet="1">Copia SUNAT</button>
+        <button class="planilla-tab" data-sheet="2">Copia Transportista</button>
+        <button class="planilla-tab" data-sheet="3">Copia Archivo</button>
+      </div>
+
+      <div class="manifest-body">
+
+        <!-- SHEET 1: SUNAT -->
+        <div class="sheet-screen planilla-sheet" id="sheet-1">
+          <div class="mf-header-top">
+            <div class="mf-company">
+              <div class="mf-company-name">SUR ORIENTE</div>
+              <div class="mf-ruc">RUC: 20602634575</div>
+              <div class="mf-address">OF. PRINCIPAL: Av. Camelias Nro. 185 Int. 803 · Lima</div>
+            </div>
+            <div class="mf-doc-area">
+              <div class="mf-doc-title">MANIFIESTO DE PASAJEROS</div>
+              <div class="mf-manifest-num">N° MANIFIESTO: <span class="val-big">504-7742</span></div>
+            </div>
+          </div>
+
+          <div class="mf-info-grid">
+            <div class="mf-info-box">
+              <div class="mf-box-title">Tripulación</div>
+              <div class="mf-row"><span class="mf-lbl">PILOTO:</span> JUAN JOSÉ ZÁRATE (N40790511)</div>
+              <div class="mf-row"><span class="mf-lbl">COPILOTO:</span> PIO HILARIO QUISPE (Q21106595)</div>
+              <div class="mf-row"><span class="mf-lbl">TRIPULANTE:</span> 1</div>
+            </div>
+            <div class="mf-info-box" style="text-align:center;">
+              <div class="mf-box-title">Datos de la Unidad</div>
+              <div><span class="mf-lbl">BUS:</span> T-104 &nbsp; <span class="mf-lbl">PLACA:</span> BUF-193</div>
+              <div class="mf-row"><span class="mf-lbl">CERT. HABILIT.:</span> 15P25002530E</div>
+              <div class="mf-row"><span class="mf-lbl">AUT. SUNAT:</span> 14819932026</div>
+            </div>
+            <div class="mf-info-box" style="text-align:right;">
+              <div class="mf-box-title">Detalle de Ruta</div>
+              <div><span class="mf-lbl">ORIGEN:</span> LIMA &nbsp; <span class="mf-lbl">DESTINO:</span> CHICLAYO</div>
+              <div class="mf-row"><span class="mf-lbl">SALIDA:</span> 12/05/2026 22:00 PM</div>
+              <div class="mf-row"><span class="mf-lbl">SERVICIO:</span> SEMI CAMA / SALON CAMA</div>
+            </div>
+          </div>
+
+          <div class="mf-table-wrap">
+            <table class="mf-table">
+              <thead>
+                <tr>
+                  <th width="5%">ASIENTO</th>
+                  <th width="30%">APELLIDOS Y NOMBRES</th>
+                  <th width="9%">DOC. ID</th>
+                  <th width="4%">EDAD</th>
+                  <th width="10%">BOLETO</th>
+                  <th width="8%">N° PASAJE</th>
+                  <th width="10%">DESTINO</th>
+                  <th width="12%">PTO. EMB.</th>
+                  <th width="9%">IMPORTE</th>
+                </tr>
+              </thead>
+              <tbody id="mf-tbody-1"></tbody>
+            </table>
+          </div>
+
+          <div class="mf-footer">
+            <div class="mf-totals">
+              <div>CAPACIDAD: <span class="mf-total-cap val">55</span></div>
+              <div>VENDIDOS: <span class="mf-total-sold val">0</span></div>
+              <div>BLOQUEADOS: <span class="mf-total-blocked val" style="color:#e65100;">0</span></div>
+              <div>LIBRES: <span class="mf-total-libres val">0</span></div>
+              <div>USUARIO: <span class="val">OPERADOR LIMA</span></div>
+            </div>
+            <div class="mf-sigs">
+              <div class="mf-sig"><div class="line"></div>FIRMA PILOTO</div>
+              <div class="mf-sig"><div class="line"></div>FIRMA COPILOTO</div>
+              <div class="mf-copy-tag">COPIA: SUNAT</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHEET 2: TRANSPORTISTA -->
+        <div class="sheet-screen planilla-sheet" id="sheet-2" style="display:none;">
+          <div class="mf-header-top">
+            <div class="mf-company">
+              <div class="mf-company-name">SUR ORIENTE</div>
+              <div class="mf-ruc">RUC: 20602634575</div>
+              <div class="mf-address">OF. PRINCIPAL: Av. Camelias Nro. 185 Int. 803 · Lima</div>
+            </div>
+            <div class="mf-doc-area">
+              <div class="mf-doc-title">MANIFIESTO DE PASAJEROS</div>
+              <div class="mf-manifest-num">N° MANIFIESTO: <span class="val-big">504-7742</span></div>
+            </div>
+          </div>
+          <div class="mf-info-grid">
+            <div class="mf-info-box">
+              <div class="mf-box-title">Tripulación</div>
+              <div class="mf-row"><span class="mf-lbl">PILOTO:</span> JUAN JOSÉ ZÁRATE (N40790511)</div>
+              <div class="mf-row"><span class="mf-lbl">COPILOTO:</span> PIO HILARIO QUISPE (Q21106595)</div>
+              <div class="mf-row"><span class="mf-lbl">TRIPULANTE:</span> 1</div>
+            </div>
+            <div class="mf-info-box" style="text-align:center;">
+              <div class="mf-box-title">Datos de la Unidad</div>
+              <div><span class="mf-lbl">BUS:</span> T-104 &nbsp; <span class="mf-lbl">PLACA:</span> BUF-193</div>
+              <div class="mf-row"><span class="mf-lbl">CERT. HABILIT.:</span> 15P25002530E</div>
+            </div>
+            <div class="mf-info-box" style="text-align:right;">
+              <div class="mf-box-title">Detalle de Ruta</div>
+              <div><span class="mf-lbl">ORIGEN:</span> LIMA &nbsp; <span class="mf-lbl">DESTINO:</span> CHICLAYO</div>
+              <div class="mf-row"><span class="mf-lbl">SALIDA:</span> 12/05/2026 22:00 PM</div>
+            </div>
+          </div>
+          <div class="mf-table-wrap">
+            <table class="mf-table">
+              <thead><tr>
+                <th width="5%">ASIENTO</th><th width="30%">APELLIDOS Y NOMBRES</th>
+                <th width="9%">DOC. ID</th><th width="4%">EDAD</th>
+                <th width="10%">BOLETO</th><th width="8%">N° PASAJE</th>
+                <th width="10%">DESTINO</th><th width="12%">PTO. EMB.</th><th width="9%">IMPORTE</th>
+              </tr></thead>
+              <tbody id="mf-tbody-2"></tbody>
+            </table>
+          </div>
+          <div class="mf-footer">
+            <div class="mf-totals">
+              <div>CAPACIDAD: <span class="mf-total-cap val">55</span></div>
+              <div>VENDIDOS: <span class="mf-total-sold val">0</span></div>
+              <div>BLOQUEADOS: <span class="mf-total-blocked val" style="color:#e65100;">0</span></div>
+              <div>LIBRES: <span class="mf-total-libres val">0</span></div>
+              <div>USUARIO: <span class="val">OPERADOR LIMA</span></div>
+            </div>
+            <div class="mf-sigs">
+              <div class="mf-sig"><div class="line"></div>FIRMA PILOTO</div>
+              <div class="mf-sig"><div class="line"></div>FIRMA COPILOTO</div>
+              <div class="mf-copy-tag">COPIA: TRANSPORTISTA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHEET 3: ARCHIVO -->
+        <div class="sheet-screen planilla-sheet" id="sheet-3" style="display:none;">
+          <div class="mf-header-top">
+            <div class="mf-company">
+              <div class="mf-company-name">SUR ORIENTE</div>
+              <div class="mf-ruc">RUC: 20602634575</div>
+              <div class="mf-address">OF. PRINCIPAL: Av. Camelias Nro. 185 Int. 803 · Lima</div>
+            </div>
+            <div class="mf-doc-area">
+              <div class="mf-doc-title">MANIFIESTO DE PASAJEROS</div>
+              <div class="mf-manifest-num">N° MANIFIESTO: <span class="val-big">504-7742</span></div>
+            </div>
+          </div>
+          <div class="mf-info-grid">
+            <div class="mf-info-box">
+              <div class="mf-box-title">Tripulación</div>
+              <div class="mf-row"><span class="mf-lbl">PILOTO:</span> JUAN JOSÉ ZÁRATE (N40790511)</div>
+              <div class="mf-row"><span class="mf-lbl">COPILOTO:</span> PIO HILARIO QUISPE (Q21106595)</div>
+            </div>
+            <div class="mf-info-box" style="text-align:center;">
+              <div class="mf-box-title">Datos de la Unidad</div>
+              <div><span class="mf-lbl">BUS:</span> T-104 &nbsp; <span class="mf-lbl">PLACA:</span> BUF-193</div>
+            </div>
+            <div class="mf-info-box" style="text-align:right;">
+              <div class="mf-box-title">Detalle de Ruta</div>
+              <div><span class="mf-lbl">ORIGEN:</span> LIMA &nbsp; <span class="mf-lbl">DESTINO:</span> CHICLAYO</div>
+              <div class="mf-row"><span class="mf-lbl">SALIDA:</span> 12/05/2026 22:00 PM</div>
+            </div>
+          </div>
+          <div class="mf-table-wrap">
+            <table class="mf-table">
+              <thead><tr>
+                <th width="5%">ASIENTO</th><th width="30%">APELLIDOS Y NOMBRES</th>
+                <th width="9%">DOC. ID</th><th width="4%">EDAD</th>
+                <th width="10%">BOLETO</th><th width="8%">N° PASAJE</th>
+                <th width="10%">DESTINO</th><th width="12%">PTO. EMB.</th><th width="9%">IMPORTE</th>
+              </tr></thead>
+              <tbody id="mf-tbody-3"></tbody>
+            </table>
+          </div>
+          <div class="mf-footer">
+            <div class="mf-totals">
+              <div>CAPACIDAD: <span class="mf-total-cap val">55</span></div>
+              <div>VENDIDOS: <span class="mf-total-sold val">0</span></div>
+              <div>BLOQUEADOS: <span class="mf-total-blocked val" style="color:#e65100;">0</span></div>
+              <div>LIBRES: <span class="mf-total-libres val">0</span></div>
+              <div>USUARIO: <span class="val">OPERADOR LIMA</span></div>
+            </div>
+            <div class="mf-sigs">
+              <div class="mf-sig"><div class="line"></div>FIRMA PILOTO</div>
+              <div class="mf-sig"><div class="line"></div>FIRMA COPILOTO</div>
+              <div class="mf-copy-tag">COPIA: ARCHIVO</div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /manifest-body -->
+    </div><!-- /planilla-modal -->
+  </div><!-- /planilla-overlay -->
+
+  <script src="app.js"></script>
+</body>
+</html>
